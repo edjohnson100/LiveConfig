@@ -3,6 +3,8 @@ import json
 import re
 import os
 
+from . import display_utils
+
 ATTRIBUTE_GROUP = "EdJ_Data"
 ATTRIBUTE_NAME = "Config_Snapshots"
 ACTIVE_CONFIG_ATTR = "Last_Active_Config"
@@ -108,21 +110,39 @@ def _save_palette_geometry(palette):
             'left': palette.left,
             'top': palette.top,
             'docking_state': int(palette.dockingState),
+            # Recorded so a restore can tell "same monitors as last time" from
+            # "the second screen is gone / rearranged" (see display_utils.py).
+            'display_layout': display_utils.layout_signature(),
         }})
     except RuntimeError:
         pass
 
 def _restore_palette_geometry(palette):
+    """Reapply the saved size/position, keeping the palette on Fusion's display.
+
+    A saved left/top can be a valid point on a connected monitor and still be
+    invisible: Fusion will not draw a floating palette that sits outside the
+    display its own main window occupies. Fusion's main window frame is read
+    from the OS (there is no window-geometry property on the Fusion API) and
+    used to tell which display Fusion is actually on.
+    """
     geometry = _load_config().get('palette_geometry', {})
     try:
-        if 'left' in geometry:
-            palette.left = geometry['left']
-        if 'top' in geometry:
-            palette.top = geometry['top']
         if 'docking_state' in geometry:
             palette.dockingState = geometry['docking_state']
+        if 'left' in geometry and 'top' in geometry:
+            left, top, _report = display_utils.resolve_palette_position(
+                geometry['left'], geometry['top'],
+                geometry.get('width', 350), geometry.get('height', 500))
+            palette.left = left
+            palette.top = top
     except RuntimeError:
         pass
+
+def palette_display_report():
+    """Troubleshooting dump: monitors, Fusion's window, saved position, verdict."""
+    geometry = _load_config().get('palette_geometry', {})
+    return display_utils.describe(geometry)
 
 def import_theme_logic(file_type):
     app = adsk.core.Application.get()

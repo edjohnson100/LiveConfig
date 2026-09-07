@@ -170,6 +170,11 @@
     --overlay-bg: rgba(0, 0, 0, 0.6);
 }
 
+/* min-height (not 100%/100vh) deliberately set tall enough to cover a 4K
+   display -- Fusion's palette webview doesn't reliably propagate percentage
+   heights against its actual container, so the themed background stops at
+   content height and leaves the palette's native gray showing below it on a
+   short page or a tall/undocked window. Same fix as GridfinityGeneratorPlus. */
 body {
     min-height: 2160px;
     background-color: var(--bg-body);

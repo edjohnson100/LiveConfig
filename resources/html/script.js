@@ -411,7 +411,7 @@ function renderUI(data) {
     if (data.addin_version) {
         document.getElementById('versionTag').textContent = 'v' + data.addin_version;
         const footerVersionEl = document.getElementById('footerVersion');
-        if (footerVersionEl) footerVersionEl.textContent = 'v' + data.addin_version + ', August 2026';
+        if (footerVersionEl) footerVersionEl.textContent = 'v' + data.addin_version + ', September 2026';
     }
     if (data.imported_themes) mergeImportedThemes(data.imported_themes);
     const docNameEl = document.getElementById('docName');
