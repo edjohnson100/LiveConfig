@@ -36,9 +36,8 @@ Fusion’s native parameter dialog is functional, but it’s **modal** (it block
 This add-in requires a quick manual installation. You can choose to install it in Fusion's default directory or a custom folder of your choice.
 
 #### Option 1: Install in the Default Fusion Directory
-1. **Download:** Download the source code as a ZIP file and extract the `LiveConfig-main` folder. Rename the folder to `LiveConfig` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
-Download the zip file using the green `Code` button above or simply click this link: [LiveConfig Main Branch](https://github.com/edjohnson100/LiveConfig/archive/refs/heads/main.zip)
-*(Alternatively, grab the `LiveConfig-v1.3.0.zip` asset from the [latest Release](https://github.com/edjohnson100/LiveConfig/releases/latest) — its folder is already named `LiveConfig`, so you can skip the rename step.)*
+1. **Download:** Download the latest release ZIP (`LiveConfig-v1.3.0.zip`) from the [Latest Release](https://github.com/edjohnson100/LiveConfig/releases/latest) and extract the `LiveConfig` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [LiveConfig Main Branch](https://github.com/edjohnson100/LiveConfig/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `LiveConfig-main` to `LiveConfig` — Fusion requires the folder name to match the add-in name exactly.)*
 2. **Move the Folder:** Move the entire `LiveConfig` folder into your native Fusion Add-Ins directory:
    * **Windows:** `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns`
      * *Note: This path is hidden by default in Windows. Copy and paste the entire path above into the File Explorer address bar to navigate there directly, bypassing the need to toggle hidden files/folders on.*
@@ -48,9 +47,8 @@ Download the zip file using the green `Code` button above or simply click this l
 4. **Run the Add-in:** Make sure the **Add-Ins** filter checkbox is checked. You should see **LiveConfig** in the list of add-ins. You may want to check the **Run on startup** option so it automatically runs when Fusion starts. Click the **Run** icon to execute the add-in.
 
 #### Option 2: Install in a Custom Directory
-1. **Download:** Download the source code as a ZIP file and extract the `LiveConfig-main` folder. Rename the folder to `LiveConfig` (remove the `-main` suffix) — Fusion requires the folder name to match the add-in name exactly, so it won't run correctly if you skip this step.
-Download the zip file using the green `Code` button above or simply click this link: [LiveConfig Main Branch](https://github.com/edjohnson100/LiveConfig/archive/refs/heads/main.zip)
-*(Alternatively, grab the `LiveConfig-v1.3.0.zip` asset from the [latest Release](https://github.com/edjohnson100/LiveConfig/releases/latest) — its folder is already named `LiveConfig`, so you can skip the rename step.)*
+1. **Download:** Download the latest release ZIP (`LiveConfig-v1.3.0.zip`) from the [Latest Release](https://github.com/edjohnson100/LiveConfig/releases/latest) and extract the `LiveConfig` folder (it is already named correctly for Fusion).
+   *(Alternatively, download the [LiveConfig Main Branch](https://github.com/edjohnson100/LiveConfig/archive/refs/heads/main.zip) or use the green `Code` button → **Download ZIP**, then extract and rename `LiveConfig-main` to `LiveConfig` — Fusion requires the folder name to match the add-in name exactly.)*
 2. **Organize:** Create a dedicated folder on your computer for your Fusion tools (e.g., `Documents\Fusion_Tools`) and move the `LiveConfig` folder inside it.
 3. **Open Fusion:** Press `Shift + S` to open the **Scripts and Add-Ins** dialog.
 4. **Add the Add-in:** Click the grey **"+"** icon next to the search box at the top of the dialog and select **Script or add-in from device**.
