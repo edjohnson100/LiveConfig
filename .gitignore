@@ -35,10 +35,14 @@ imported_themes.json
 config.json
 
 # ----------------------
-# 4. Installer & Build Output (CRITICAL)
+# 4. Local Release Archives
 # ----------------------
-# Ignore the folder where Inno Setup puts the compiled EXE
-Output/
+# Ignore local zips from `git archive` and any stray compiled binaries
+*.zip
+*.exe
+*.msi
+*.pkg
+*.dmg
 
 # ----------------------
 # 5. Security & Local Settings
@@ -47,24 +51,6 @@ Output/
 .env.*
 !.env.example
 
-# Allow the "Installers" folder itself...
-!Installers/
-
-# ...but ignore the specific binary files INSIDE it.
-Installers/*.exe
-Installers/*.msi
-Installers/*.pkg
-Installers/*.dmg
-Installers/*.zip
-Installers/*.wixpdb
-Installers/Output/
-
-# Ignore compiled binaries just in case they slip into other folders
-*.exe
-*.msi
-*.pkg
-*.dmg
-*.zip
 AGENTS.md
 
 # Personal reference dump (not shipped, not for review)
